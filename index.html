@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141311">
+  <meta name="description" content="Mercante in Giappone è il gioco di carte di Hagakure ispirato al Mercante in Fiera. Cofanetto scorrevole con due mazzi illustrati, in edizione limitata a 50 esemplari.">
+  <meta property="og:title" content="Mercante in Giappone · Hagakure">
+  <meta property="og:description" content="Il Mercante in Fiera incontra il Giappone. La limited edition di Hagakure in soli 50 cofanetti.">
+  <meta property="og:image" content="https://mercanteingiappone.hagakuresushi.it/media/banner/social.jpg">
+  <meta property="og:url" content="https://mercanteingiappone.hagakuresushi.it/">
+  <link rel="canonical" href="https://mercanteingiappone.hagakuresushi.it/">
+  <title>Mercante in Giappone | Il gioco di carte di Hagakure</title>
+  <link rel="icon" href="media/brand/simbolo-nero.svg">
+  <link rel="preload" href="media/font/BodoniModa_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config-vendita.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#carte">Salta alle carte</a>
+  <div class="opening" id="inizio">
+    <div class="hero">
+      <header class="top wrap">
+        <a href="https://hagakuresushi.it/" class="brand" aria-label="Hagakure, sito ufficiale"><img src="media/brand/logo-bianco.svg" width="92" height="56" alt="Hagakure"></a>
+        <nav aria-label="Navigazione della pagina">
+          <a href="#cofanetto">Il cofanetto</a>
+          <a href="#carte">Le carte</a>
+        </nav>
+        <button type="button" class="outline" id="watch"><span aria-hidden="true">▷</span> Guarda lo spot</button>
+      </header>
+
+      <div class="hero-content wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Il gioco di carte di Hagakure</p>
+          <h1>Mercante <em>in Giappone</em></h1>
+          <p class="hero-edition"><strong aria-hidden="true">50</strong><span>Limited edition <small>Solo 50 cofanetti</small></span></p>
+          <p class="lede">Abbiamo messo in un mazzo di carte il Giappone che ci ispira in cucina.</p>
+          <a class="button primary" href="#ordina" id="hero-shop">Ordina su Hagakure App <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="box-scene">
+          <div class="sun" aria-hidden="true"></div>
+          <button type="button" class="box-button" id="box-control" aria-label="Apri il cofanetto" aria-pressed="false">
+            <img id="box-frame" src="media/apertura/0.webp" width="800" height="800" alt="Cofanetto scorrevole nero opaco di Mercante in Giappone" fetchpriority="high">
+          </button>
+          <button type="button" class="box-action" id="box-action">Apri il cofanetto <span aria-hidden="true">＋</span></button>
+        </div>
+      </div>
+      <div class="hero-foot wrap">
+        <a href="#carte" id="scroll-open"><span aria-hidden="true">↓</span> Scorri per aprire</a>
+        <div class="unbox-progress" aria-hidden="true"><span></span></div>
+        <a class="hero-demo-link" href="#asta">Come si gioca <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="contenuto">
+    <section class="product" id="cofanetto" aria-labelledby="cofanetto-title">
+      <div class="wrap product-grid">
+        <div class="product-visual">
+          <picture>
+            <img src="media/prodotto/contenuto-900.webp" srcset="media/prodotto/contenuto-480.webp 480w, media/prodotto/contenuto-900.webp 900w, media/prodotto/contenuto-1440.webp 1440w" sizes="(max-width: 760px) 90vw, 47vw" width="900" height="900" alt="I mazzi nero e vermiglio con La Grande Onda, La Lanterna e Il Nigiri" loading="lazy">
+          </picture>
+        </div>
+        <div class="product-copy">
+          <p class="eyebrow"><span class="dot"></span> Limited edition · Solo 50 cofanetti</p>
+          <h2 id="cofanetto-title">Dopo cena.<br><em>Si gioca.</em></h2>
+          <p>Abbiamo rimescolato il Mercante in Fiera per il Natale a casa vostra, quando si sparecchia e si resta a tavola. In <strong>Mercante in Giappone</strong> finisce all’asta anche il nostro Hagakure Roll.</p>
+          <div class="purchase" aria-label="Acquisto del cofanetto">
+            <p class="purchase-price" id="purchase-price" hidden></p>
+            <a class="button primary" id="purchase-link" href="#ordina">Ordina su Hagakure App <span aria-hidden="true">↓</span></a>
+            <p class="purchase-status" id="purchase-status" hidden>Cofanetto esaurito</p>
+          </div>
+          <div class="specs">
+            <details>
+              <summary>I mazzi</summary>
+              <p>Due mazzi, nero e vermiglio. Le stesse 40 figure, dal Monte Fuji al nostro Roll.</p>
+            </details>
+            <details>
+              <summary>Il cofanetto</summary>
+              <p>Una confezione scorrevole firmata Hagakure, da regalare e aprire insieme.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-order" id="ordina" aria-labelledby="order-title">
+      <div class="wrap order-layout">
+        <div class="order-copy">
+          <h2 id="order-title">Ordina su<br><em>Hagakure App.</em></h2>
+          <p>Trovi <strong>Mercante in Giappone</strong> in esclusiva sull’app.</p>
+          <p class="order-price" id="order-price" hidden><strong></strong> a cofanetto</p>
+          <p class="order-stock" id="order-stock" hidden>Cofanetto esaurito</p>
+
+          <div class="order-methods">
+            <div class="order-method">
+              <h3>Ritiro in sede</h3>
+              <p>Ritira il cofanetto in sede, <strong>senza minimo di spesa</strong>.</p>
+            </div>
+            <div class="order-method">
+              <h3>Consegna a domicilio</h3>
+              <p>Nelle zone già servite dall’app. <strong>Gratuita sopra i 40 €</strong>. Sotto i 40 € è previsto un contributo di consegna.</p>
+            </div>
+          </div>
+
+          <div class="order-actions">
+            <a class="button primary" id="order-now" href="https://hagakure.kuokko.com/">Ordina ora <span aria-hidden="true">↗</span></a>
+            <a class="button outline" href="https://hagakure.kuokko.com/qrcode">Scarica l’app <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="order-stores" role="group" aria-label="Scarica Hagakure App">
+            <a href="https://apps.apple.com/us/app/hagakure/id1578288381" aria-label="Scarica Hagakure App su App Store">
+              <img src="media/app/app-store.svg" width="120" height="40" alt="" loading="lazy">
+            </a>
+            <a class="order-play" href="https://play.google.com/store/apps/details?id=com.kuokko.hagakure&amp;pcampaignid=web_share" aria-label="Scarica Hagakure App su Google Play">
+              <img src="media/app/google-play.png" width="646" height="250" alt="" loading="lazy">
+            </a>
+          </div>
+        </div>
+
+        <div class="order-visual">
+          <div class="order-sun" aria-hidden="true"></div>
+          <img class="order-phone" src="media/app/hagakure-app.png" width="400" height="800" alt="" loading="lazy" decoding="async">
+          <a class="order-app-icon" href="https://hagakure.kuokko.com/qrcode" aria-label="Scarica l’app Hagakure"><img src="media/brand/simbolo-bianco.png" width="900" height="920" alt="" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="carte" class="collection" aria-labelledby="collection-title">
+      <div class="wrap deck-layout">
+        <div class="deck-intro">
+          <p class="eyebrow"><span class="dot"></span> 15 carte su 40 in anteprima</p>
+          <h2 id="collection-title">Un assaggio<br><em>del mazzo.</em></h2>
+          <p id="deck-instructions">Da Hachikō al nostro Roll. Sfoglia verso sinistra e tocca una carta per vederla da vicino.</p>
+        </div>
+        <div class="deck-experience">
+          <div class="deck-table">
+            <div class="deck-scroll" id="deck-scroll">
+              <div class="deck-reel" id="deck-reel">
+                <div class="deck-stops" id="deck-stops" aria-hidden="true"></div>
+                <div class="deck-scene">
+                  <div class="deck-stack" aria-hidden="true"><span></span><span></span></div>
+                  <button class="deck-target" id="deck-target" type="button" aria-label="Svela la prima carta" aria-describedby="deck-instructions">
+                    <img class="deck-face deck-top" id="deck-opening-face" src="media/carte/vermiglio-520.webp" width="520" height="720" alt="" draggable="false" loading="lazy">
+                    <span class="deck-face deck-invitation" id="deck-invitation" aria-hidden="true">
+                      <span class="deck-invitation-title">Scopri le altre<br><em>25 carte.</em></span>
+                      <span class="deck-invitation-action"><span id="deck-invitation-action">Ordina su Hagakure App</span> <span>→</span></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-controls">
+            <div class="deck-nav" role="group" aria-label="Sfoglia il mazzo">
+              <button class="round" type="button" id="previous" aria-label="Carta precedente" aria-controls="deck-scroll" aria-disabled="true">←</button>
+              <div class="deck-position">
+                <div class="deck-readout" role="status">
+                  <p id="deck-name">Mazzo coperto</p>
+                  <span id="deck-count">0 di 15</span>
+                </div>
+                <div class="deck-progress" aria-hidden="true"><span></span></div>
+              </div>
+              <button class="round" type="button" id="next" aria-label="Svela la prima carta" aria-controls="deck-scroll" aria-disabled="false">→</button>
+            </div>
+            <button class="deck-link" type="button" id="draw">Pesca una carta a caso</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auction" id="asta" aria-labelledby="auction-title">
+      <div class="wrap auction-grid">
+        <div class="auction-copy">
+          <p class="eyebrow"><span class="dot"></span> Una variante da giocare a casa</p>
+          <h2 id="auction-title">L’asta <em>a carta coperta</em></h2>
+          <p>Quanto offriresti per una carta che conosci solo da un indizio? Prova l’asta con le 15 carte in anteprima. Ogni round ha il suo indizio.</p>
+          <ol class="auction-rules">
+            <li><div><strong>Il Mercante dà un indizio.</strong> Guarda la carta in segreto e inventa una frase che faccia intuire la figura.</div></li>
+            <li><div><strong>Gli altri fanno le offerte.</strong> Si rilancia con le fiches anche se la carta è ancora coperta.</div></li>
+            <li><div><strong>Chi offre di più prende la carta.</strong> Il Mercante la gira davanti a tutti e si passa alla prossima asta.</div></li>
+          </ol>
+        </div>
+
+        <div class="auction-demo">
+          <div class="auction-demo-header">
+            <p class="eyebrow">Round di prova</p>
+            <span class="auction-count" id="lot-count">01 / 15</span>
+          </div>
+          <div class="lot-visual">
+            <img id="lot-card" src="media/carte/vermiglio-520.webp" width="520" height="720" alt="Carta coperta, dorso vermiglio" loading="lazy">
+          </div>
+          <div class="lot-text" aria-live="polite">
+            <p id="lot-line">«Ogni sera alla stessa uscita di Shibuya. Tutti guardano l’orologio, lui riconosce i passi.»</p>
+            <p id="lot-result" class="lot-result">Un altro giocatore offre 1 fiche.</p>
+          </div>
+          <button class="button primary" type="button" id="lot-action">Offri 2 fiches e gira <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a href="https://hagakuresushi.it/" class="brand" aria-label="Hagakure, sito ufficiale"><img src="media/brand/scritta-bianco.svg" width="120" height="16" alt="Hagakure"></a>
+      <a href="https://hagakuresushi.it/">Vai al sito Hagakure <span aria-hidden="true">→</span></a>
+      <a href="#inizio">Torna su <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog id="film-dialog" class="film-dialog" aria-label="Spot di Mercante in Giappone">
+    <button type="button" class="round dialog-close" aria-label="Chiudi lo spot" autofocus>×</button>
+    <video controls playsinline preload="none" poster="media/video/spot.webp" src="media/video/spot.mp4" aria-label="Spot di Mercante in Giappone"></video>
+  </dialog>
+  <dialog id="card-dialog" class="card-dialog card-detail" aria-labelledby="card-caption">
+    <button type="button" class="round dialog-close" aria-label="Chiudi la carta" autofocus>×</button>
+    <img width="650" height="900" alt="">
+    <div class="card-detail-copy">
+      <p class="eyebrow"><span class="dot"></span> <span id="card-index"></span></p>
+      <h2 id="card-caption"></h2>
+      <p class="card-japanese" id="card-japanese" lang="ja"></p>
+      <p class="card-note" id="card-note" aria-live="polite"></p>
+      <button type="button" class="button ink" id="draw-again">Pesca un’altra carta <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+</body>
+</html>
