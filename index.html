@@ -19,8 +19,9 @@
   <title>Mercante in Giappone | Il gioco di carte di Hagakure</title>
   <link rel="icon" href="media/brand/simbolo-nero.svg">
   <link rel="preload" href="media/font/BodoniModa_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=preorder">
-  <script defer src="preordine.js?v=shop3"></script>
+  <link rel="stylesheet" href="style.css?v=ritiro1">
+  <script defer src="ricevuta.js?v=1"></script>
+  <script defer src="preordine.js?v=shop4"></script>
   <script defer src="app.js?v=preorder"></script>
 </head>
 <body>
@@ -149,15 +150,20 @@
             <h3 id="result-title"></h3>
             <p id="result-text" role="status"></p>
             <div id="receipt" hidden>
+              <p class="eyebrow">Codice di acquisto</p>
               <p id="receipt-code"></p>
+              <p id="receipt-name" dir="auto"></p>
+              <p id="receipt-date"></p>
               <p id="receipt-qty"></p>
               <p id="receipt-venue"></p>
-              <p>Ritiro dal 24 dicembre 2026</p>
+              <p id="receipt-status">Ritiro dal 24 dicembre 2026</p>
             </div>
+            <button type="button" class="button ink wide" id="download" hidden>Scarica ricevuta PDF</button>
+            <p id="download-info" class="smallprint" role="status"></p>
             <a href="#ordina" id="resume" class="button ink wide" hidden>Riprendi il pagamento</a>
             <button class="button ink wide" type="button" id="check-again" hidden>Verifica pagamento</button>
             <button class="text-btn" id="edit" type="button" hidden>Modifica il preordine</button>
-            <button class="text-btn" id="print" type="button" hidden>Stampa o salva la conferma</button>
+            <button class="text-btn" id="print" type="button" hidden>Stampa ricevuta</button>
           </div>
         </div>
       </div>

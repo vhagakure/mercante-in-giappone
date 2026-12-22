@@ -529,3 +529,15 @@ dialog::backdrop{background:#100c09df}
   .order-paper,.preorder{box-shadow:none;background:white;color:black}
   .order-layout{display:block}
 }
+#receipt-name{font-weight:700;overflow-wrap:anywhere;font-size:1.15rem}
+#receipt-date{font-size:.875rem;color:#615249;margin:.15rem 0 .9rem}
+#receipt-venue{margin-top:.7rem}
+#receipt-status{font-weight:700}
+#receipt .eyebrow{margin-bottom:3px}
+#receipt{border-bottom:1px dashed var(--paperline)}
+#order-result #edit,#order-result #print{margin-top:8px}
+@media print{
+  #download-info,.order-paper #result-text{display:none!important}
+  .preorder,.order-paper,.order-layout{width:100%;margin:0;padding:12pt}
+  #receipt-code{color:#111}
+}

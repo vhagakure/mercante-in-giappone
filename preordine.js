@@ -74,7 +74,7 @@
       : !remaining ? 'Tutti i cofanetti sono al momento riservati. Ricontrolla tra poco.'
       : !s.enabled ? 'Puoi vedere il riepilogo. I pagamenti online non sono ancora attivi.'
       : s.testing ? 'Modalità di prova Stripe. Nessun acquisto reale.'
-      : 'Paghi online con Stripe. Per il ritiro conserva la conferma.';
+      : 'Dopo il pagamento con Stripe scarica la ricevuta e presentala al ritiro.';
     form.querySelector('fieldset').disabled = !remaining;
     qty.disabled = !remaining;
     qty.max = String(remaining || 1);
@@ -109,7 +109,7 @@
     $('review-amount').textContent = price(quantity*snapshot.unitAmount);
     pay.querySelector('b').textContent = 'Paga ' + price(quantity*snapshot.unitAmount) + ' con Stripe';
     $('pay-note').textContent = snapshot.testing ? 'Pagamento di prova. Nessun addebito reale.'
-      : 'Inserisci nome, email e dati di pagamento sulla pagina sicura di Stripe.';
+      : 'Inserisci nome e cognome, email e dati di pagamento su Stripe. Il nome comparirà sulla ricevuta di ritiro.';
     dialog.showModal();
     updateQty();
   };
@@ -158,7 +158,9 @@
   function present(title,description) {
     form.hidden=true;
     result.hidden=false;
-    for (const id of ['receipt','print','check-again','resume','edit']) $(id).hidden=true;
+    $('download-info').textContent='';
+    $('download').onclick=null;
+    for (const id of ['receipt','download','print','check-again','resume','edit']) $(id).hidden=true;
     $('result-title').textContent=title;
     $('result-text').textContent=description;
   }
@@ -167,6 +169,8 @@
     remember(null);
     history.replaceState(null,'','#ordina');
     result.hidden=true;
+    $('download').onclick=null;
+    for (const id of ['receipt-name','receipt-date','receipt-code','receipt-qty','receipt-venue','receipt-status']) $(id).textContent='';
     form.hidden=false;
     refresh();
     form.querySelector('input:checked')?.focus({preventScroll:true});
@@ -184,13 +188,37 @@
       if (data.status==='paid') {
         remember(null);
         history.replaceState(null,'','#ordine/'+id);
-        present(data.testing ? 'Pagamento di prova' : 'Preordine confermato',
+        const when=ts=>new Date(ts*1000).toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+        present(data.testing ? 'Pagamento di prova' : data.collectedAt ? 'Ordine ritirato' : 'Preordine confermato',
           data.testing ? 'Questa conferma di prova non è valida per il ritiro.'
-          : 'Grazie! Salva questa conferma e mostra il codice al ristorante.');
+          : data.collectedAt ? 'Il ristorante ha registrato il ritiro del tuo ordine.'
+          : 'Scarica la ricevuta e presentala al ristorante, sul telefono o stampata. Conserva questa pagina per scaricarla di nuovo.');
         $('receipt-code').textContent=data.code;
+        $('receipt-name').textContent=data.name || 'Nome in verifica';
+        $('receipt-date').textContent='Pagamento del '+when(data.paidAt);
+        $('receipt-status').textContent=data.collectedAt?'Ritirato il '+when(data.collectedAt):'Ritiro dal '+data.from;
         $('receipt-qty').textContent=pieces(data.quantity)+' · '+price(data.amount);
         $('receipt-venue').textContent=locationNode.querySelector('strong').textContent+' · '+locationNode.querySelector('small').textContent;
         $('print').hidden=$('receipt').hidden=false;
+        if (!data.name) {
+          $('download-info').textContent='Stiamo recuperando il nome da Stripe. Riprova tra poco o conserva il codice.';
+          $('check-again').hidden=false;
+        } else if (typeof window.downloadReceipt==='function') {
+          const download=$('download');
+          download.hidden=false;
+          download.onclick=async()=>{
+            download.disabled=true;
+            $('download-info').textContent='Preparazione del PDF…';
+            try {
+              await window.downloadReceipt(data);
+              $('download-info').textContent='Se il PDF si apre sul telefono, salvalo nei tuoi file.';
+            } catch {
+              $('download-info').textContent='Usa “Stampa ricevuta” e scegli il salvataggio in PDF.';
+            } finally {download.disabled=false;}
+          };
+        } else {
+          $('print').textContent='Stampa o salva la ricevuta in PDF';
+        }
         $('edit').hidden=false;
         $('edit').textContent='Nuovo preordine';
       } else if (data.status==='expired') {
