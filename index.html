@@ -2,6 +2,12 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
+  <script>
+    if (location.origin === 'http://mercanteingiappone.hagakuresushi.it') {
+      const section = ['#inizio', '#cofanetto', '#carte', '#asta', '#ordina'].includes(location.hash) ? location.hash : '';
+      location.replace('https://mercante-in-giappone.hagakuresush-0222.chatgpt.site/' + section);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141311">
   <meta name="description" content="Solo 50 cofanetti di Mercante in Giappone, il gioco di carte di Hagakure. Preordina online a 10 € e ritira dal 24 dicembre a Bari o Monopoli.">
