@@ -1,5 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
+  // The static product page reads the inventory service over HTTPS in the background.
+  const apiOrigin = 'https://mercante-in-giappone.hagakuresush-0222.chatgpt.site';
   const secureShop = 'https://mercanteingiappone.hagakuresushi.it';
   const insecure = location.protocol!=='https:';
   const form = $('preorder-form');
@@ -25,7 +27,7 @@
     } catch { /* The Stripe return URL also carries the random order key. */ }
   };
   async function api(endpoint,body) {
-    const response = await fetch('/api/' + endpoint,{
+    const response = await fetch(apiOrigin+'/api/' + endpoint,{
       method:body ? 'POST' : 'GET', cache:'no-store', redirect:'error',
       headers:body ? {'Content-Type':'application/json'} : {},
       body:body ? JSON.stringify(body) : undefined,
