@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141311">
-  <meta name="description" content="Mercante in Giappone è il gioco di carte di Hagakure ispirato al Mercante in Fiera. Cofanetto scorrevole con due mazzi illustrati, in edizione limitata a 50 esemplari.">
+  <meta name="description" content="Solo 50 cofanetti di Mercante in Giappone, il gioco di carte di Hagakure. Preordina online a 10 € e ritira dal 24 dicembre a Bari o Monopoli.">
   <meta property="og:title" content="Mercante in Giappone · Hagakure">
-  <meta property="og:description" content="Il Mercante in Fiera incontra il Giappone. La limited edition di Hagakure in soli 50 cofanetti.">
+  <meta property="og:description" content="Solo 50 pezzi. Preordina online a 10 € e ritira dal 24 dicembre nel tuo ristorante preferito a Bari o Monopoli.">
   <meta property="og:image" content="https://mercanteingiappone.hagakuresushi.it/media/banner/social.jpg">
   <meta property="og:url" content="https://mercanteingiappone.hagakuresushi.it/">
   <link rel="canonical" href="https://mercanteingiappone.hagakuresushi.it/">
   <title>Mercante in Giappone | Il gioco di carte di Hagakure</title>
   <link rel="icon" href="media/brand/simbolo-nero.svg">
   <link rel="preload" href="media/font/BodoniModa_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="config-vendita.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=preorder">
+  <script defer src="preordine.js?v=shop3"></script>
+  <script defer src="app.js?v=preorder"></script>
 </head>
 <body>
   <a class="skip" href="#carte">Salta alle carte</a>
@@ -26,6 +26,7 @@
         <nav aria-label="Navigazione della pagina">
           <a href="#cofanetto">Il cofanetto</a>
           <a href="#carte">Le carte</a>
+          <a href="#ordina" class="nav-shop">Preordina</a>
         </nav>
         <button type="button" class="outline" id="watch"><span aria-hidden="true">▷</span> Guarda lo spot</button>
       </header>
@@ -34,9 +35,17 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="dot"></span> Il gioco di carte di Hagakure</p>
           <h1>Mercante <em>in Giappone</em></h1>
-          <p class="hero-edition"><strong aria-hidden="true">50</strong><span>Limited edition <small>Solo 50 cofanetti</small></span></p>
-          <p class="lede">Abbiamo messo in un mazzo di carte il Giappone che ci ispira in cucina.</p>
-          <a class="button primary" href="#ordina" id="hero-shop">Ordina su Hagakure App <span aria-hidden="true">↓</span></a>
+          <p class="lede">Preordina online e ritira <strong>dal 24 dicembre</strong> nel ristorante che preferisci a Bari o Monopoli.</p>
+          <div class="hero-sale">
+            <div class="stock">
+              <p><strong>Solo 50 pezzi</strong><span data-stock role="status">Verifica disponibilità…</span></p>
+              <div class="stock-meter" aria-hidden="true"><i></i></div>
+            </div>
+            <a class="button primary preorder-cta" href="#ordina" id="hero-shop">
+              <svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 7.5h14.8L21 21H3L4.6 7.5Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+              <b data-cta lang="en">Pre-order now</b><b data-price>10 €</b>
+            </a>
+          </div>
         </div>
 
         <div class="box-scene">
@@ -64,13 +73,12 @@
           </picture>
         </div>
         <div class="product-copy">
-          <p class="eyebrow"><span class="dot"></span> Limited edition · Solo 50 cofanetti</p>
+          <p class="eyebrow"><span class="dot"></span> Edizione limitata · 50 cofanetti</p>
           <h2 id="cofanetto-title">Dopo cena.<br><em>Si gioca.</em></h2>
           <p>Abbiamo rimescolato il Mercante in Fiera per il Natale a casa vostra, quando si sparecchia e si resta a tavola. In <strong>Mercante in Giappone</strong> finisce all’asta anche il nostro Hagakure Roll.</p>
           <div class="purchase" aria-label="Acquisto del cofanetto">
-            <p class="purchase-price" id="purchase-price" hidden></p>
-            <a class="button primary" id="purchase-link" href="#ordina">Ordina su Hagakure App <span aria-hidden="true">↓</span></a>
-            <p class="purchase-status" id="purchase-status" hidden>Cofanetto esaurito</p>
+            <p class="purchase-price" data-price>10 €</p>
+            <a class="button primary" id="purchase-link" href="#ordina" lang="en" data-cta>Pre-order now</a>
           </div>
           <div class="specs">
             <details>
@@ -86,44 +94,65 @@
       </div>
     </section>
 
-    <section class="app-order" id="ordina" aria-labelledby="order-title">
+    <section class="preorder" id="ordina" aria-labelledby="order-title">
       <div class="wrap order-layout">
         <div class="order-copy">
-          <h2 id="order-title">Ordina su<br><em>Hagakure App.</em></h2>
-          <p>Trovi <strong>Mercante in Giappone</strong> in esclusiva sull’app.</p>
-          <p class="order-price" id="order-price" hidden><strong></strong> a cofanetto</p>
-          <p class="order-stock" id="order-stock" hidden>Cofanetto esaurito</p>
-
-          <div class="order-methods">
-            <div class="order-method">
-              <h3>Ritiro in sede</h3>
-              <p>Ritira il cofanetto in sede, <strong>senza minimo di spesa</strong>.</p>
-            </div>
-            <div class="order-method">
-              <h3>Consegna a domicilio</h3>
-              <p>Nelle zone già servite dall’app. <strong>Gratuita sopra i 40 €</strong>. Sotto i 40 € è previsto un contributo di consegna.</p>
-            </div>
-          </div>
-
-          <div class="order-actions">
-            <a class="button primary" id="order-now" href="https://hagakure.kuokko.com/">Ordina ora <span aria-hidden="true">↗</span></a>
-            <a class="button outline" href="https://hagakure.kuokko.com/qrcode">Scarica l’app <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <div class="order-stores" role="group" aria-label="Scarica Hagakure App">
-            <a href="https://apps.apple.com/us/app/hagakure/id1578288381" aria-label="Scarica Hagakure App su App Store">
-              <img src="media/app/app-store.svg" width="120" height="40" alt="" loading="lazy">
-            </a>
-            <a class="order-play" href="https://play.google.com/store/apps/details?id=com.kuokko.hagakure&amp;pcampaignid=web_share" aria-label="Scarica Hagakure App su Google Play">
-              <img src="media/app/google-play.png" width="646" height="250" alt="" loading="lazy">
-            </a>
+          <p class="eyebrow">Mercante in Giappone</p>
+          <h2 id="order-title">Preordina il tuo<br><em>cofanetto.</em></h2>
+          <p class="order-info">Scegli uno dei nostri ristoranti e ritira il tuo ordine <strong>a partire dal <time datetime="2026-12-24">24 dicembre</time>.</strong></p>
+          <div class="fan" aria-hidden="true">
+            <img src="media/carte/nero-650.webp" alt="" width="650" height="900" loading="lazy">
+            <img src="media/carte/vermiglio-520.webp" alt="" width="520" height="720" loading="lazy">
+            <img src="media/carte/24-650.webp" alt="" width="650" height="900" loading="lazy">
           </div>
         </div>
-
-        <div class="order-visual">
-          <div class="order-sun" aria-hidden="true"></div>
-          <img class="order-phone" src="media/app/hagakure-app.png" width="400" height="800" alt="" loading="lazy" decoding="async">
-          <a class="order-app-icon" href="https://hagakure.kuokko.com/qrcode" aria-label="Scarica l’app Hagakure"><img src="media/brand/simbolo-bianco.png" width="900" height="920" alt="" loading="lazy"></a>
+        <div class="order-paper">
+          <form id="preorder-form">
+            <fieldset>
+              <legend>Dove vuoi ritirare?</legend>
+              <label class="venue">
+                <input type="radio" name="pickup" value="amendola" required>
+                <span><strong>Hagakure · Bari</strong><small>Via Giovanni Amendola, 203/205</small></span>
+              </label>
+              <label class="venue">
+                <input type="radio" name="pickup" value="cognetti" required>
+                <span><strong>Noh Samba · Bari</strong><small>Via Salvatore Cognetti, 29</small></span>
+              </label>
+              <label class="venue">
+                <input type="radio" name="pickup" value="ferretti" required>
+                <span><strong>Hagakure · Monopoli</strong><small>Via Remigio Ferretti</small></span>
+              </label>
+            </fieldset>
+            <div class="quantity-row">
+              <div><label for="quantity">Quantità</label><small><span data-price>10 €</span> a cofanetto</small></div>
+              <div class="stepper">
+                <button type="button" id="minus" aria-label="Rimuovi un cofanetto" disabled>−</button>
+                <input type="number" id="quantity" name="quantity" min="1" max="50" value="1" required inputmode="numeric">
+                <button type="button" id="plus" aria-label="Aggiungi un cofanetto" disabled>+</button>
+              </div>
+            </div>
+            <div class="tally"><span data-stock>Verifica disponibilità…</span><strong>Totale <span id="total" aria-live="polite">10 €</span></strong></div>
+            <button type="submit" class="button ink wide" id="review" disabled>Rivedi il preordine</button>
+            <p class="smallprint" id="order-info" role="status"></p>
+            <a class="button ink wide" id="direct-shop" href="https://mercante-in-giappone.hagakuresush-0222.chatgpt.site/#ordina" hidden>Apri il preordine</a>
+            <button type="button" class="text-btn" id="retry-stock" hidden>Riprova</button>
+            <noscript>Attiva JavaScript per verificare la disponibilità e preordinare.</noscript>
+          </form>
+          <div id="order-result" tabindex="-1" hidden>
+            <p class="eyebrow">Mercante in Giappone</p>
+            <h3 id="result-title"></h3>
+            <p id="result-text" role="status"></p>
+            <div id="receipt" hidden>
+              <p id="receipt-code"></p>
+              <p id="receipt-qty"></p>
+              <p id="receipt-venue"></p>
+              <p>Ritiro dal 24 dicembre 2026</p>
+            </div>
+            <a href="#ordina" id="resume" class="button ink wide" hidden>Riprendi il pagamento</a>
+            <button class="button ink wide" type="button" id="check-again" hidden>Verifica pagamento</button>
+            <button class="text-btn" id="edit" type="button" hidden>Modifica il preordine</button>
+            <button class="text-btn" id="print" type="button" hidden>Stampa o salva la conferma</button>
+          </div>
         </div>
       </div>
     </section>
@@ -146,7 +175,7 @@
                     <img class="deck-face deck-top" id="deck-opening-face" src="media/carte/vermiglio-520.webp" width="520" height="720" alt="" draggable="false" loading="lazy">
                     <span class="deck-face deck-invitation" id="deck-invitation" aria-hidden="true">
                       <span class="deck-invitation-title">Scopri le altre<br><em>25 carte.</em></span>
-                      <span class="deck-invitation-action"><span id="deck-invitation-action">Ordina su Hagakure App</span> <span>→</span></span>
+                      <span class="deck-invitation-action"><span id="deck-invitation-action" data-cta lang="en">Pre-order now</span></span>
                     </span>
                   </button>
                 </div>
@@ -205,11 +234,29 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <a href="https://hagakuresushi.it/" class="brand" aria-label="Hagakure, sito ufficiale"><img src="media/brand/scritta-bianco.svg" width="120" height="16" alt="Hagakure"></a>
-      <a href="https://hagakuresushi.it/">Vai al sito Hagakure <span aria-hidden="true">→</span></a>
+      <a href="https://hagakuresushi.it/">Vai al sito Hagakure</a>
+      <a href="#ordina" class="footer-sale" data-cta lang="en">Pre-order now</a>
       <a href="#inizio">Torna su <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
+  <dialog class="order-paper review-dialog" id="review-dialog" aria-labelledby="review-title">
+    <button class="round dialog-close" type="button" aria-label="Chiudi riepilogo">×</button>
+    <p class="eyebrow">Mercante in Giappone</p>
+    <h3 id="review-title">Il tuo preordine</h3>
+    <div class="review-pickup">
+      <strong id="review-venue"></strong>
+      <span id="review-address"></span>
+      <span>Ritiro dal 24 dicembre 2026</span>
+    </div>
+    <div class="tally"><span id="review-count"></span><strong>Totale <span id="review-amount"></span></strong></div>
+    <button class="button ink wide" id="pay" type="button" disabled>
+      <svg width="16" height="20" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="10" width="15" height="12" rx="2"/><path d="M5.5 10V6.5a4.5 4.5 0 1 1 9 0V10M10 15v2"/></svg>
+      <b>Paga con Stripe</b>
+    </button>
+    <p id="pay-note" class="smallprint" role="status"></p>
+    <button class="text-btn" type="button" id="back">Modifica il preordine</button>
+  </dialog>
   <dialog id="film-dialog" class="film-dialog" aria-label="Spot di Mercante in Giappone">
     <button type="button" class="round dialog-close" aria-label="Chiudi lo spot" autofocus>×</button>
     <video controls playsinline preload="none" poster="media/video/spot.webp" src="media/video/spot.mp4" aria-label="Spot di Mercante in Giappone"></video>

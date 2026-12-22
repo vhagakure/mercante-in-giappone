@@ -490,24 +490,3 @@ for (const dialog of [cardDialog, filmDialog]) {
     if (outside) dialog.close();
   });
 }
-
-function configurePurchase({prezzoCentesimi, disponibile} = {}) {
-  if (disponibile === false) {
-    document.querySelector('#purchase-link').hidden = true;
-    document.querySelector('#order-now').hidden = true;
-    document.querySelector('#purchase-status').hidden = false;
-    document.querySelector('#order-stock').hidden = false;
-    return;
-  }
-  if (Number.isSafeInteger(prezzoCentesimi) && prezzoCentesimi > 0) {
-    const formattedPrice = new Intl.NumberFormat('it-IT', {style: 'currency', currency: 'EUR'}).format(prezzoCentesimi / 100);
-    const price = document.querySelector('#purchase-price');
-    const orderPrice = document.querySelector('#order-price');
-    price.textContent = formattedPrice;
-    orderPrice.firstElementChild.textContent = formattedPrice;
-    price.hidden = false;
-    orderPrice.hidden = false;
-  }
-}
-
-configurePurchase(window.shop);
