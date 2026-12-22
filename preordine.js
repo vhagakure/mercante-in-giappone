@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const publicApi = 'https://mercante-in-giappone.hagakuresush-0222.chatgpt.site';
-  const apiBase = location.hostname==='mercanteingiappone.hagakuresushi.it' ? publicApi : '';
+  const secureShop = 'https://mercanteingiappone.hagakuresushi.it';
+  const insecure = location.protocol!=='https:';
   const form = $('preorder-form');
   const dialog = $('review-dialog');
   const qty = $('quantity');
@@ -25,8 +25,8 @@
     } catch { /* The Stripe return URL also carries the random order key. */ }
   };
   async function api(endpoint,body) {
-    const response = await fetch(apiBase + '/api/' + endpoint,{
-      method:body ? 'POST' : 'GET', cache:'no-store',
+    const response = await fetch('/api/' + endpoint,{
+      method:body ? 'POST' : 'GET', cache:'no-store', redirect:'error',
       headers:body ? {'Content-Type':'application/json'} : {},
       body:body ? JSON.stringify(body) : undefined,
       signal:AbortSignal.timeout(24000),
@@ -68,7 +68,6 @@
     });
     if (s) document.querySelectorAll('[data-price]').forEach(node=>node.textContent=price(s.unitAmount));
     $('retry-stock').hidden = !!s;
-    $('direct-shop').hidden = !!s || !apiBase;
     $('order-info').textContent = !s ? 'Disponibilità non raggiungibile. Riprova tra poco.'
       : s.soldOut ? 'I 50 cofanetti di questa edizione sono esauriti.'
       : !remaining ? 'Tutti i cofanetti sono al momento riservati. Ricontrolla tra poco.'
@@ -82,6 +81,13 @@
     updateQty();
   }
   async function refresh() {
+    if (insecure) {
+      renderStock(null);
+      $('order-info').textContent='Stiamo aggiornando il sito. Il preordine sarà disponibile su questa pagina appena la connessione sicura sarà attiva.';
+      $('retry-stock').textContent='Riprova in HTTPS';
+      $('retry-stock').onclick=()=>location.replace(secureShop+'/#ordina');
+      return;
+    }
     const tag = ++loading;
     try {
       const data = await api('stock');
@@ -254,6 +260,7 @@
   $('print').onclick=()=>window.print();
   $('check-again').onclick=()=>checkOrder(orderId,false);
   function init() {
+    if (insecure) return refresh();
     setBusy(false);
     dialog.close();
     const returned=/^#(ordine|annulla)\/([a-f0-9-]{36})$/i.exec(location.hash);

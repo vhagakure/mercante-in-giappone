@@ -2,12 +2,6 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <script>
-    if (location.origin === 'http://mercanteingiappone.hagakuresushi.it') {
-      const section = ['#inizio', '#cofanetto', '#carte', '#asta', '#ordina'].includes(location.hash) ? location.hash : '';
-      location.replace('https://mercante-in-giappone.hagakuresush-0222.chatgpt.site/' + section);
-    }
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141311">
   <meta name="description" content="Solo 50 cofanetti di Mercante in Giappone, il gioco di carte di Hagakure. Preordina online a 10 € e ritira dal 24 dicembre a Bari o Monopoli.">
@@ -21,7 +15,7 @@
   <link rel="preload" href="media/font/BodoniModa_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css?v=ritiro1">
   <script defer src="ricevuta.js?v=1"></script>
-  <script defer src="preordine.js?v=shop4"></script>
+  <script defer src="preordine.js?v=dominio6"></script>
   <script defer src="app.js?v=preorder"></script>
 </head>
 <body>
@@ -141,7 +135,6 @@
             <div class="tally"><span data-stock>Verifica disponibilità…</span><strong>Totale <span id="total" aria-live="polite">10 €</span></strong></div>
             <button type="submit" class="button ink wide" id="review" disabled>Rivedi il preordine</button>
             <p class="smallprint" id="order-info" role="status"></p>
-            <a class="button ink wide" id="direct-shop" href="https://mercante-in-giappone.hagakuresush-0222.chatgpt.site/#ordina" hidden>Apri il preordine</a>
             <button type="button" class="text-btn" id="retry-stock" hidden>Riprova</button>
             <noscript>Attiva JavaScript per verificare la disponibilità e preordinare.</noscript>
           </form>
